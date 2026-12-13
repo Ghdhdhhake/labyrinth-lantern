@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labyrinth Lantern — a maze of five depths</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <main id="stage">
+    <canvas id="board" width="880" height="800"></canvas>
+    <div id="overlay"></div>
+    <div id="toast"></div>
+    <div id="touchpad">
+      <button data-dir="up" aria-label="Move up">▲</button>
+      <button data-dir="left" aria-label="Move left">◀</button>
+      <button data-dir="down" aria-label="Move down">▼</button>
+      <button data-dir="right" aria-label="Move right">▶</button>
+    </div>
+  </main>
+  <aside id="panel">
+    <h1>🏮 Labyrinth<br>Lantern</h1>
+    <p class="tagline">Five depths. One lantern.<br>Find the gate before the oil dies.</p>
+    <div id="depth-name">Depth I — The Mossy Threshold</div>
+    <div class="stats">
+      <div class="stat"><span class="label">⏱ Time</span><span id="stat-time">0:00.0</span></div>
+      <div class="stat"><span class="label">👣 Steps</span><span id="stat-steps">0</span></div>
+      <div class="stat"><span class="label">🔥 Shards</span><span id="stat-shards">0 / 0</span></div>
+      <div class="stat"><span class="label">🗝 Keys</span><span id="stat-keys">—</span></div>
+      <div class="stat"><span class="label">🏆 Score</span><span id="stat-score">0</span></div>
+      <div class="stat"><span class="label">🗺 Explored</span><span id="stat-explored">0%</span></div>
+    </div>
+    <div class="oil-row">
+      <span class="label">🪔 Lantern oil</span>
+      <div id="oil-bar"><div id="oil-fill"></div></div>
+    </div>
+    <div class="map-wrap">
+      <div class="map-title">Cartographer's map <span>(fills as you walk)</span></div>
+      <canvas id="minimap" width="300" height="300"></canvas>
+      <div class="legend">
+        <span><i class="dot you"></i>you</span>
+        <span><i class="dot gate"></i>gate</span>
+        <span><i class="dot shard"></i>shard</span>
+        <span><i class="dot wraith"></i>wraith</span>
+      </div>
+    </div>
+    <div class="buttons">
+      <button id="btn-restart">↻ Restart depth</button>
+      <button id="btn-new">✦ New labyrinth</button>
+      <button id="btn-sound">🔊 Sound on</button>
+    </div>
+    <div class="help">
+      <p><b>WASD / arrows</b> walk · <b>Shift</b> dash (burns oil)</p>
+      <p><b>Click</b> a corridor to path-walk there</p>
+      <p><b>Space</b> chalk mark · <b>P</b> pause · <b>R</b> restart</p>
+      <p>Grab <b class="c-shard">ember shards</b> and <b class="c-oil">oil flasks</b>.
+         From Depth II the gate is locked — find its <b class="c-key">brass key</b>.
+         <b class="c-wraith">Wraiths</b> steal oil on touch; outrun them or break line of sight.</p>
+    </div>
+  </aside>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

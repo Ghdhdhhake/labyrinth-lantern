@@ -1,0 +1,115 @@
+/* Labyrinth Lantern — layout and panel styling. The maze itself is canvas-drawn. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: radial-gradient(1200px 800px at 30% 20%, #1d2438 0%, #0b0e18 60%, #05070d 100%);
+  color: #e8e2d0;
+  font-family: Georgia, "Times New Roman", serif;
+  overflow: hidden;
+}
+#app { display: flex; height: 100vh; width: 100vw; }
+#stage { position: relative; flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-width: 0; }
+#board {
+  width: min(100%, calc(100vh * 1.1));
+  height: auto;
+  max-height: 100vh;
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px #3a3f5c, 0 18px 60px rgba(0,0,0,.65), 0 0 90px rgba(255,170,60,.08);
+  cursor: crosshair;
+  background: #0a0c14;
+}
+#panel {
+  flex: 0 0 340px;
+  padding: 18px 20px 14px;
+  background: linear-gradient(180deg, rgba(24,28,46,.92), rgba(12,14,24,.96));
+  border-left: 2px solid #3a3f5c;
+  overflow-y: auto;
+}
+#panel h1 {
+  font-size: 34px; line-height: 1.05; letter-spacing: .5px;
+  color: #ffd98a; text-shadow: 0 0 22px rgba(255,170,60,.45);
+}
+.tagline { margin: 8px 0 12px; font-style: italic; color: #b9b29a; font-size: 14.5px; line-height: 1.45; }
+#depth-name {
+  font-size: 17px; font-weight: bold; color: #9fd8c9;
+  border-top: 1px solid #3a3f5c; border-bottom: 1px solid #3a3f5c;
+  padding: 8px 2px; margin-bottom: 12px;
+}
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 14px; margin-bottom: 12px; }
+.stat { display: flex; justify-content: space-between; font-size: 16px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.07); border-radius: 7px; padding: 6px 10px; }
+.stat .label { color: #b9b29a; font-size: 14px; }
+.stat span:last-child { font-variant-numeric: tabular-nums; font-weight: bold; color: #fff3d6; }
+.oil-row { margin-bottom: 14px; }
+.oil-row .label { font-size: 14px; color: #b9b29a; }
+#oil-bar { height: 16px; margin-top: 5px; border-radius: 8px; background: #141828; border: 1px solid #3a3f5c; overflow: hidden; }
+#oil-fill {
+  height: 100%; width: 100%; border-radius: 8px;
+  background: linear-gradient(90deg, #ff7b2e, #ffb03a 55%, #ffe08a);
+  box-shadow: 0 0 14px rgba(255,160,50,.8);
+  transition: width .18s linear;
+}
+#oil-fill.low { background: linear-gradient(90deg, #c22e2e, #ff5a3a); animation: oilpulse .7s infinite alternate; }
+@keyframes oilpulse { from { filter: brightness(.8); } to { filter: brightness(1.35); } }
+.map-wrap { margin-bottom: 12px; }
+.map-title { font-size: 15px; font-weight: bold; color: #ffd98a; margin-bottom: 6px; }
+.map-title span { font-weight: normal; font-style: italic; color: #8f8a76; font-size: 13px; }
+#minimap { width: 300px; height: 300px; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid #3a3f5c; background: #07090f; }
+.legend { display: flex; gap: 16px; justify-content: center; margin-top: 6px; font-size: 13px; color: #b9b29a; }
+.legend .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+.dot.you { background: #ffe08a; box-shadow: 0 0 7px #ffb03a; }
+.dot.gate { background: #53e6a8; box-shadow: 0 0 7px #53e6a8; }
+.dot.shard { background: #ff8a3a; }
+.dot.wraith { background: #b48cff; }
+.buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.buttons button {
+  flex: 1 1 auto; padding: 9px 8px; font-family: inherit; font-size: 14.5px; font-weight: bold;
+  color: #ffe9bb; background: linear-gradient(180deg, #2c3352, #1a1f36);
+  border: 1px solid #565e8a; border-radius: 8px; cursor: pointer;
+}
+.buttons button:hover { background: linear-gradient(180deg, #3a4270, #232a4a); }
+.help { font-size: 13.5px; line-height: 1.55; color: #a49e88; border-top: 1px solid #3a3f5c; padding-top: 10px; }
+.help b { color: #e8e2d0; }
+.c-shard { color: #ffab5e !important; } .c-oil { color: #ffd98a !important; }
+.c-key { color: #ffe08a !important; } .c-wraith { color: #c4a6ff !important; }
+#overlay {
+  position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+  background: rgba(4,6,12,.55); z-index: 5;
+}
+#overlay.show { display: flex; }
+.card {
+  max-width: 560px; width: calc(100% - 60px); text-align: center;
+  background: linear-gradient(180deg, rgba(30,35,58,.97), rgba(14,17,30,.98));
+  border: 2px solid #8a6d2f; border-radius: 16px; padding: 30px 38px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.7), 0 0 60px rgba(255,170,60,.15);
+}
+.card h2 { font-size: 40px; color: #ffd98a; text-shadow: 0 0 24px rgba(255,170,60,.5); margin-bottom: 10px; }
+.card p { font-size: 16.5px; line-height: 1.6; color: #ddd6c2; }
+.card .big { font-size: 20px; }
+.card .stars { font-size: 38px; letter-spacing: 8px; color: #ffcf5e; text-shadow: 0 0 18px rgba(255,180,60,.8); margin: 8px 0; }
+.card table { margin: 14px auto; border-collapse: collapse; font-size: 16px; }
+.card td { padding: 4px 16px; text-align: left; color: #b9b29a; }
+.card td:last-child { text-align: right; font-weight: bold; color: #fff3d6; font-variant-numeric: tabular-nums; }
+.card button {
+  margin-top: 16px; padding: 12px 30px; font-family: inherit; font-size: 18px; font-weight: bold;
+  color: #241a05; background: linear-gradient(180deg, #ffe08a, #ffb03a);
+  border: none; border-radius: 10px; cursor: pointer; box-shadow: 0 6px 22px rgba(255,160,50,.45);
+}
+.card button:hover { filter: brightness(1.08); }
+.card .keys { margin-top: 14px; font-size: 13.5px; color: #8f8a76; }
+#toast {
+  position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(16px);
+  background: rgba(16,19,34,.94); border: 1px solid #8a6d2f; color: #ffe9bb;
+  font-size: 16.5px; padding: 9px 20px; border-radius: 999px; opacity: 0;
+  transition: opacity .25s, transform .25s; pointer-events: none; z-index: 6; white-space: nowrap;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+#touchpad { display: none; }
+@media (pointer: coarse) {
+  #touchpad { display: grid; position: absolute; right: 14px; bottom: 14px; z-index: 7;
+    grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(3, 52px); gap: 4px; }
+  #touchpad button { font-size: 20px; color: #ffe9bb; background: rgba(24,28,46,.8);
+    border: 1px solid #565e8a; border-radius: 12px; }
+  #touchpad [data-dir="up"] { grid-area: 1 / 2; } #touchpad [data-dir="left"] { grid-area: 2 / 1; }
+  #touchpad [data-dir="down"] { grid-area: 3 / 2; } #touchpad [data-dir="right"] { grid-area: 2 / 3; }
+}
+@media (max-width: 900px) { #panel { flex-basis: 270px; } #minimap { width: 230px; height: 230px; } }
